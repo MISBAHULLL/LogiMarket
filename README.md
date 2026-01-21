@@ -1,7 +1,5 @@
 # Logistics Market
 
-> Modern logistics marketplace with Laravel 11 + Inertia.js + React TypeScript
-
 ## Screenshots
 
 ### Login Page
