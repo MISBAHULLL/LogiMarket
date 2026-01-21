@@ -179,3 +179,52 @@ CREATE TABLE settings (
 );
 
 CREATE INDEX idx_settings_key ON settings(key);
+
+-- ====================================
+
+-- 11. Tabel Sessions (Laravel Session Storage)
+DROP TABLE IF EXISTS sessions CASCADE;
+CREATE TABLE sessions (
+    id VARCHAR(255) PRIMARY KEY,
+    user_id BIGINT NULL,
+    ip_address INET NULL,
+    user_agent TEXT NULL,
+    payload JSONB NOT NULL,
+    last_activity INTEGER NOT NULL
+);
+
+CREATE INDEX idx_sessions_user_id ON sessions(user_id);
+CREATE INDEX idx_sessions_last_activity ON sessions(last_activity);
+
+-- ====================================
+
+-- 12. Tabel Jobs (Laravel Queue)
+DROP TABLE IF EXISTS jobs CASCADE;
+CREATE TABLE jobs (
+    id BIGSERIAL PRIMARY KEY,
+    queue VARCHAR(255) NOT NULL,
+    payload JSONB NOT NULL,
+    attempts SMALLINT NOT NULL,
+    reserved_at INTEGER NULL,
+    available_at INTEGER NOT NULL,
+    created_at INTEGER NOT NULL
+);
+
+CREATE INDEX idx_jobs_queue ON jobs(queue);
+
+-- ====================================
+
+-- 13. Tabel Cache (Laravel Cache Storage)
+DROP TABLE IF EXISTS cache CASCADE;
+CREATE TABLE cache (
+    key VARCHAR(255) PRIMARY KEY,
+    value JSONB NOT NULL,
+    expiration INTEGER NOT NULL
+);
+
+DROP TABLE IF EXISTS cache_locks CASCADE;
+CREATE TABLE cache_locks (
+    key VARCHAR(255) PRIMARY KEY,
+    owner VARCHAR(255) NOT NULL,
+    expiration INTEGER NOT NULL
+);
